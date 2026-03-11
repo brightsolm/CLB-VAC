@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLB Nhiếp ảnh & Mỹ thuật - PTDTNT THPT Điện Biên</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #e67e22;
+            --dark-bg: #121212;
+            --light-bg: #ffffff;
+            --text-dark: #333;
+            --transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            --light-bg: #1a1a1a;
+            --text-dark: #e0e0e0;
+            background-color: var(--dark-bg);
+            color: var(--text-dark);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.6; background-color: var(--light-bg); color: var(--text-dark); }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        header { background: rgba(0,0,0,0.9); color: #fff; padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.2rem; font-weight: 800; color: var(--primary-color); text-transform: uppercase; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { font-size: 0.9rem; font-weight: 400; }
+        .nav-links a:hover { color: var(--primary-color); }
+
+        .hero { height: 60vh; margin-top: 60px; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: url('https://images.unsplash.com/photo-1500622944204-b135684e99fd?q=80&w=2000') center/cover; }
+        .hero::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+        .hero-content { z-index: 10; }
+
+        section { padding: 60px 0; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 2.2rem; border-bottom: 3px solid var(--primary-color); display: inline-block; padding-bottom: 5px; }
+
+        .tabs-container { margin-top: 20px; }
+        .tab-menu { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { padding: 8px 16px; background: #eee; border: none; cursor: pointer; border-radius: 4px; font-weight: 600; transition: var(--transition); }
+        .tab-btn.active { background: var(--primary-color); color: white; }
+        
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+        .tab-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+
+        .card { background: var(--light-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        .card-img { height: 220px; background-size: cover; background-position: center; position: relative; }
+        .card-badge { position: absolute; top: 10px; left: 10px; background: var(--primary-color); color: white; padding: 2px 10px; font-size: 0.7rem; border-radius: 4px; }
+        .card-body { padding: 20px; }
+        .card-body h3 { margin-bottom: 10px; color: var(--primary-color); font-size: 1.3rem; }
+        .card-body p { font-size: 0.9rem; margin-bottom: 10px; }
+        .card-body ul { padding-left: 18px; font-size: 0.85rem; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+        .gallery-item { height: 200px; overflow: hidden; border-radius: 8px; cursor: pointer; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        #gallery-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; display: none; align-items: center; justify-content: center; }
+        #modal-img { max-width: 90%; max-height: 80%; }
+
+        #backToTop { position: fixed; bottom: 30px; right: 30px; background: var(--primary-color); color: white; width: 45px; height: 45px; border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 100; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Art & Photo <span style="color:white">Dien Bien</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Trang chủ</a></li>
+                    <li><a href="#photo">Nhiếp ảnh</a></li>
+                    <li><a href="#art">Mỹ thuật</a></li>
+                    <li><a href="#gallery">Thư viện</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+                <div class="nav-tools">
+                    <i class="fas fa-moon" id="dark-toggle" style="cursor:pointer"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Học Nghệ Thuật Giữa Lòng Xứ Sở Hoa Ban</h2>
+            <p>Khám phá vẻ đẹp Điện Biên qua lăng kính và nét vẽ của học sinh Nội trú.</p>
+        </div>
+    </section>
+
+    <section id="photo" class="container">
+        <div class="section-title">
+            <h2>Kỹ Thuật Nhiếp Ảnh</h2>
+        </div>
+        <div class="tabs-container">
+            <div class="tab-menu">
+                <button class="tab-btn active" onclick="openTab(event, 'p1')">Chụp Smartphone</button>
+                <button class="tab-btn" onclick="openTab(event, 'p2')">Máy ảnh chuyên dụng</button>
+                <button class="tab-btn" onclick="openTab(event, 'p3')">Bố cục 1/3</button>
+                <button class="tab-btn" onclick="openTab(event, 'p4')">Ánh sáng & Góc chụp</button>
+            </div>
+
+            <div id="p1" class="tab-content active">
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600')">
+                        <span class="card-badge">Điện thoại</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Bắt trọn cánh đồng Mường Thanh</h3>
+                        <p>Dùng chế độ <b>Panorama</b> để lấy toàn cảnh thung lũng lúa chín từ đèo Pha Din.</p>
+                        <ul>
+                            <li>Bật chế độ HDR để lấy chi tiết mây núi vùng cao.</li>
+                            <li>Sử dụng ống kính góc rộng (0.5x) cho không gian bao la.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="p2" class="tab-content">
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=600')">
+                        <span class="card-badge">Máy ảnh</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Chân dung thiếu nữ dân tộc Thái</h3>
+                        <p>Sử dụng khẩu độ lớn (f/1.8 - f/2.8) để làm mờ hậu cảnh, làm nổi bật bộ váy Cóm và hàng khuy Bướm.</p>
+                        <ul>
+                            <li>Lấy nét chính xác vào mắt (Eye AF).</li>
+                            <li>Tốc độ màn trập nhanh để bắt khoảnh khắc điệu múa xòe.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="p3" class="tab-content">
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=600')">
+                        <span class="card-badge">Bố cục</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Tỷ lệ vàng tại Tượng đài Chiến thắng</h3>
+                        <p>Đặt đỉnh tượng đài vào các điểm giao thoa của lưới 1/3 thay vì đặt chính giữa.</p>
+                        <ul>
+                            <li>Tạo khoảng trống về hướng các chiến sĩ đang nhìn.</li>
+                            <li>Sử dụng các bậc thang làm đường dẫn hướng lên tượng đài.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="p4" class="tab-content">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Góc thấp tại Đồi A1</h3>
+                        <p>Đặt máy sát mặt đất nhìn lên các lô cốt hoặc hầm De Castries để tạo cảm giác hùng vĩ, uy nghiêm.</p>
+                        <h3>Ánh sáng vàng trên Bản làng</h3>
+                        <p>Tận dụng "Giờ vàng" (17:00 - 18:00) khi nắng chiều rọi qua khói bếp trên mái nhà sàn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="art" style="background: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kỹ Thuật Mỹ Thuật</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="card">
+                    <div class="card-body">
+                        <h3><i class="fas fa-pencil-alt"></i> Vẽ chì: Hình khối nhà sàn</h3>
+                        <p>Học cách dựng hình các cột gỗ, mái lá theo luật xa gần. Tập trung đánh bóng các mảng tối dưới gầm sàn.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h3><i class="fas fa-palette"></i> Vẽ màu: Sắc trắng hoa Ban</h3>
+                        <p>Cách pha màu trắng tinh khôi trộn chút tím nhạt ở nhụy hoa. Kỹ thuật tô màu nước loang tạo độ mềm cho cánh hoa.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h3><i class="fas fa-hand-paper"></i> Luyện tay: Họa tiết Thổ cẩm</h3>
+                        <p>Tập vẽ các đường ziczac, hình thoi đối xứng đặc trưng trên khăn Piêu để rèn luyện sự khéo léo của cổ tay.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="container">
+        <div class="section-title">
+            <h2>Khoảnh Khắc Điện Biên</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=1000')">
+                <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=600" alt="Landscape">
+            </div>
+            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1000')">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=600" alt="Art">
+            </div>
+            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1493863641943-9b68992a8d07?q=80&w=1000')">
+                <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?q=80&w=600" alt="Culture">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <div class="section-title">
+            <h2>Thông Tin Câu Lạc Bộ</h2>
+        </div>
+        <div style="text-align: center;">
+            <p><strong>Trường PTDTNT THPT tỉnh Điện Biên</strong></p>
+            <p>Địa chỉ: TP. Điện Biên Phủ, Tỉnh Điện Biên</p>
+            <p>Email: clb.nghethuat.db@gmail.com</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="text-align: center; padding: 20px;">
+            <p>&copy; 2026 CLB Nhiếp ảnh & Mỹ thuật Điện Biên. Designed for students.</p>
+        </div>
+    </footer>
+
+    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+    <div id="gallery-modal">
+        <span style="position:absolute; top:20px; right:30px; color:white; font-size:40px; cursor:pointer;" onclick="closeModal()">&times;</span>
+        <img id="modal-img" src="">
+    </div>
+
+    <script>
+        function openTab(evt, tabId) {
+            let contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
+            let btns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        const darkToggle = document.getElementById('dark-toggle');
+        darkToggle.onclick = () => {
+            document.body.classList.toggle('dark-mode');
+            darkToggle.classList.toggle('fa-sun');
+        }
+
+        function openModal(src) {
+            document.getElementById('gallery-modal').style.display = 'flex';
+            document.getElementById('modal-img').src = src;
+        }
+        function closeModal() {
+            document.getElementById('gallery-modal').style.display = 'none';
+        }
+
+        const btt = document.getElementById('backToTop');
+        window.onscroll = () => {
+            if (window.scrollY > 300) btt.style.display = "flex";
+            else btt.style.display = "none";
+        }
+        btt.onclick = () => window.scrollTo(0,0);
+    </script>
+</body>
+</html>
